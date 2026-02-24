@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Улюблені - Sweetly{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="list-group">
+                <a href="{% url 'profile' %}" class="list-group-item list-group-item-action">Мій профіль</a>
+                <a href="{% url 'favorites' %}" class="list-group-item list-group-item-action active">Улюблені</a>
+                <a href="{% url 'orders' %}" class="list-group-item list-group-item-action">Замовлення</a>
+                <a href="{% url 'logout' %}" class="list-group-item list-group-item-action text-danger">Вихід</a>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <h2 class="mb-4">Мої улюблені</h2>
+
+            {% if favorites %}
+                <div class="row">
+                    {% for favorite in favorites %}
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="card h-100">
+                                {% if favorite.product.main_image %}
+                                    <img src="{{ favorite.product.main_image.image.url }}" class="card-img-top product-image" alt="{{ favorite.product.name }}">
+                                {% else %}
+                                    <div class="card-img-top product-image bg-light d-flex align-items-center justify-content-center">
+                                        <span class="text-muted">Немає зображення</span>
+                                    </div>
+                                {% endif %}
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ favorite.product.name }}</h5>
+                                    <p class="fs-5 fw-bold text-primary">{{ favorite.product.price }} ₴</p>
+                                </div>
+                                <div class="card-footer bg-white border-top">
+                                    <a href="{% url 'product_detail' category_slug=favorite.product.category.slug product_slug=favorite.product.slug %}" 
+                                       class="btn btn-outline-primary btn-sm w-100">
+                                        Переглянути
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-info">
+                    У вас немає улюблених товарів. <a href="{% url 'product_list' %}">Переглянути каталог</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

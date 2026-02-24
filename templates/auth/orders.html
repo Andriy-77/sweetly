@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Замовлення - Sweetly{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="list-group">
+                <a href="{% url 'profile' %}" class="list-group-item list-group-item-action">Мій профіль</a>
+                <a href="{% url 'favorites' %}" class="list-group-item list-group-item-action">Улюблені</a>
+                <a href="{% url 'orders' %}" class="list-group-item list-group-item-action active">Замовлення</a>
+                <a href="{% url 'logout' %}" class="list-group-item list-group-item-action text-danger">Вихід</a>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <h2 class="mb-4">Історія замовлень</h2>
+
+            {% if orders %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>№ замовлення</th>
+                                <th>Дата</th>
+                                <th>Статус</th>
+                                <th>Сума</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                                <tr>
+                                    <td>#{{ order.id }}</td>
+                                    <td>{{ order.created_at|date:"d.m.Y" }}</td>
+                                    <td>
+                                        <span class="badge bg-info">{{ order.get_status_display }}</span>
+                                    </td>
+                                    <td>{{ order.total_price }} ₴</td>
+                                    <td>
+                                        <a href="{% url 'order_detail' order_id=order.id %}" class="btn btn-sm btn-outline-primary">
+                                            Переглянути
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-info">
+                    У вас немає замовлень. <a href="{% url 'product_list' %}">Почніть покупки</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

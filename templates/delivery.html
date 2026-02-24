@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Доставка та оплата - Sweetly{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1 class="mb-4">Доставка та оплата</h1>
+    
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">🚚 Доставка</h5>
+                    <p><strong>Площа доставки:</strong> Вся Україна</p>
+                    <p><strong>Терміни доставки:</strong></p>
+                    <ul>
+                        <li>Київ: 1-2 робочих дні</li>
+                        <li>Обласні центри: 2-3 робочих дні</li>
+                        <li>Інші міста: 3-5 робочих днів</li>
+                    </ul>
+                    <p><strong>Вартість доставки:</strong></p>
+                    <ul>
+                        <li>Безкоштовна доставка при замовленні від 500 ₴</li>
+                        <li>Інакше: 50-150 ₴ залежно від регіону</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">💳 Способи оплати</h5>
+                    <p><strong>Ми приймаємо:</strong></p>
+                    <ul>
+                        <li>Карти Visa/Mastercard</li>
+                        <li>Apple Pay / Google Pay</li>
+                        <li>Приватбанк переводи</li>
+                        <li>Накладений платіж (при доставці)</li>
+                    </ul>
+                    <p><strong>Безпека платежів:</strong></p>
+                    <p>Всі платежі захищені 3D Secure. Ваші персональні дані зашифровані.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5 class="card-title">❓ Часто задавані запитання</h5>
+            <p><strong>Чи можна повернути товар?</strong></p>
+            <p>Так, ви можете повернути товар протягом 14 днів, якщо він не відкритий і знаходиться в оригінальному упакуванні.</p>
+            
+            <p class="mt-3"><strong>Чи гарантується якість товарів?</strong></p>
+            <p>Так, все наше товари перевіряються перед відправленням. Гарантія якості - 30 днів від дати покупки.</p>
+            
+            <p class="mt-3"><strong>Як дізнатися про статус замовлення?</strong></p>
+            <p>Ви отримаєте сповіщення на email та SMS про кожен етап доставки вашого замовлення.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

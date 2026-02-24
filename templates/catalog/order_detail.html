@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Замовлення #{{ order.id }} - Sweetly{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="row">
+        <div class="col-lg-8">
+            <h1 class="mb-4">Замовлення #{{ order.id }}</h1>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Статус замовлення</h5>
+                    <div class="alert alert-info mb-0">
+                        <strong>{{ order.get_status_display }}</strong>
+                        <p class="mb-0 text-muted small mt-1">Створено: {{ order.created_at|date:"d.m.Y H:i" }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Товари</h5>
+                    <table class="table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Товар</th>
+                                <th>Кількість</th>
+                                <th>Ціна</th>
+                                <th>Сума</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in order.items.all %}
+                                <tr>
+                                    <td>
+                                        <a href="{% url 'product_detail' category_slug=item.product.category.slug product_slug=item.product.slug %}">
+                                            {{ item.product.name }}
+                                        </a>
+                                    </td>
+                                    <td>{{ item.quantity }}</td>
+                                    <td>{{ item.price }} ₴</td>
+                                    <td class="fw-bold">{% widthratio item.quantity 1 item.price %} ₴</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Адреса доставки</h5>
+                    <p>
+                        {{ order.first_name }} {{ order.last_name }}<br>
+                        {{ order.address }}<br>
+                        {{ order.city }}, {{ order.postal_code }}<br>
+                        <strong>Телефон:</strong> {{ order.phone }}<br>
+                        <strong>Email:</strong> {{ order.email }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Сума замовлення</h5>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-3 fs-5">
+                        <span>До сплати:</span>
+                        <strong>{{ order.total_price }} ₴</strong>
+                    </div>
+                    <a href="{% url 'product_list' %}" class="btn btn-primary w-100">Продовжити покупки</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% load humanize %}
+{% endblock %}

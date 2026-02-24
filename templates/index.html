@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Головна - Sweetly{% endblock %}
+
+{% block content %}
+<div class="hero text-center">
+    <div class="container">
+        <h1 class="display-4 mb-3">Ласкаво просимо до Sweetly! 🍰</h1>
+        <p class="lead">Найкращі солодощі для вас та ваших близьких</p>
+        <a href="{% url 'product_list' %}" class="btn btn-light btn-lg">Перейти до каталогу</a>
+    </div>
+</div>
+
+<div class="container my-5">
+    <h2 class="mb-4">Популярні товари</h2>
+    <div class="row">
+        {% for product in popular_products %}
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100">
+                    {% if product.main_image %}
+                        <img src="{{ product.main_image.image.url }}" class="card-img-top product-image" alt="{{ product.name }}">
+                    {% else %}
+                        <div class="card-img-top product-image bg-light d-flex align-items-center justify-content-center">
+                            <span class="text-muted">Немає зображення</span>
+                        </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text text-muted">{{ product.description|truncatewords:10 }}</p>
+                        <p class="fs-5 fw-bold text-primary">{{ product.price }} ₴</p>
+                    </div>
+                    <div class="card-footer bg-white border-top">
+                        <a href="{% url 'product_detail' category_slug=product.category.slug product_slug=product.slug %}" 
+                           class="btn btn-outline-primary btn-sm w-100">
+                            Переглянути
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <p class="text-center text-muted">Товарів немає</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="container my-5">
+    <h2 class="mb-4">Категорії</h2>
+    <div class="row">
+        {% for category in categories %}
+            <div class="col-md-6 col-lg-3 mb-4">
+                <a href="{% url 'category_products' category_slug=category.slug %}" class="text-decoration-none">
+                    <div class="card h-100 text-center">
+                        {% if category.image %}
+                            <img src="{{ category.image.url }}" class="card-img-top" alt="{{ category.name }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                            <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                <span class="text-muted">{{ category.name }}</span>
+                            </div>
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ category.name }}</h5>
+                            <p class="card-text text-muted">{{ category.products.count }} товарів</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

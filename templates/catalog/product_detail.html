@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} - Sweetly{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'index' %}">Головна</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'product_list' %}">Каталог</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'category_products' category_slug=product.category.slug %}">{{ product.category.name }}</a></li>
+            <li class="breadcrumb-item active">{{ product.name }}</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="container my-4">
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            {% if product.images.exists %}
+                <img id="mainImage" src="{{ product.images.first.image.url }}" class="main-image mb-3" alt="{{ product.name }}">
+                <div class="gallery">
+                    {% for image in product.images.all %}
+                        <img src="{{ image.image.url }}" alt="{{ product.name }}" 
+                             onclick="document.getElementById('mainImage').src='{{ image.image.url }}'">
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="bg-light d-flex align-items-center justify-content-center" style="height: 400px;">
+                    <span class="text-muted">Немає зображень</span>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="col-lg-6">
+            <h1>{{ product.name }}</h1>
+            <p class="lead text-muted">Категорія: <a href="{% url 'category_products' category_slug=product.category.slug %}">{{ product.category.name }}</a></p>
+            
+            <h3 class="text-primary mb-3">{{ product.price }} ₴</h3>
+            
+            <p class="lead">{{ product.description }}</p>
+            
+            <div class="alert alert-info">
+                {% if product.quantity > 0 %}
+                    Наявність: <strong>{{ product.quantity }} шт.</strong>
+                {% else %}
+                    <strong>Товар недоступний</strong>
+                {% endif %}
+            </div>
+
+            {% if product.quantity > 0 %}
+                <form method="post" action="{% url 'add_to_cart' product_id=product.id %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="quantity" class="form-label">Кількість:</label>
+                        <input type="number" class="form-control" id="quantity" name="quantity" 
+                               value="1" min="1" max="{{ product.quantity }}">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg w-100 mb-2">
+                        Додати в кошик
+                    </button>
+                </form>
+
+                {% if user.is_authenticated %}
+                    <button class="btn btn-outline-danger w-100" id="favoriteBtn" onclick="toggleFavorite({{ product.id }})">
+                        {% if is_favorite %}
+                            ❤️ Видалити з улюблених
+                        {% else %}
+                            🤍 Додати в улюблені
+                        {% endif %}
+                    </button>
+                {% else %}
+                    <p class="text-muted mt-2"><a href="{% url 'login' %}">Вхідіть</a> щоб додати в улюблені</p>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+
+    {% if similar_products %}
+        <div class="mt-5">
+            <h3>Схожі товари</h3>
+            <div class="row">
+                {% for prod in similar_products %}
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="card h-100">
+                            {% if prod.main_image %}
+                                <img src="{{ prod.main_image.image.url }}" class="card-img-top product-image" alt="{{ prod.name }}">
+                            {% else %}
+                                <div class="card-img-top product-image bg-light d-flex align-items-center justify-content-center">
+                                    <span class="text-muted">Немає зображення</span>
+                                </div>
+                            {% endif %}
+                            <div class="card-body">
+                                <h5 class="card-title">{{ prod.name }}</h5>
+                                <p class="fs-5 fw-bold text-primary">{{ prod.price }} ₴</p>
+                            </div>
+                            <div class="card-footer bg-white border-top">
+                                <a href="{% url 'product_detail' category_slug=prod.category.slug product_slug=prod.slug %}" 
+                                   class="btn btn-outline-primary btn-sm w-100">
+                                    Переглянути
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<script>
+function toggleFavorite(productId) {
+    fetch(`/product/${productId}/favorite/`, {
+        method: 'POST',
+        headers: {'X-CSRFToken': '{{ csrf_token }}'},
+    })
+    .then(r => r.json())
+    .then(data => {
+        const btn = document.getElementById('favoriteBtn');
+        if (data.is_favorite) {
+            btn.textContent = '❤️ Видалити з улюблених';
+            btn.classList.add('btn-danger');
+            btn.classList.remove('btn-outline-danger');
+        } else {
+            btn.textContent = '🤍 Додати в улюблені';
+            btn.classList.remove('btn-danger');
+            btn.classList.add('btn-outline-danger');
+        }
+    });
+}
+</script>
+{% endblock %}
